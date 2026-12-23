@@ -1,7 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, Github, Globe, Smartphone, FolderGit2 } from "lucide-react";
+import {
+  ArrowUpRight,
+  Github,
+  Globe,
+  Maximize2,
+  Smartphone,
+  FolderGit2,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,6 +25,8 @@ interface ProjectProps {
   codeLabel?: string;
   deployLabel?: string;
   delay?: number;
+  onOpenDetails?: () => void;
+  detailsLabel?: string;
 }
 
 const tagTones = [
@@ -38,6 +47,8 @@ export function ProjectCard({
   codeLabel = "Code",
   deployLabel,
   delay = 0,
+  onOpenDetails,
+  detailsLabel = "Details",
 }: ProjectProps) {
   const TypeIcon = {
     Mobile: Smartphone,
@@ -58,7 +69,7 @@ export function ProjectCard({
   return (
     <article
       style={{ animationDelay: `${delay}s` }}
-      className="animate-rise-in flex h-full flex-col gap-4 rounded-3xl border-2 bg-background p-3 shadow-retro transition-[translate,box-shadow] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-retro-lg"
+      className="animate-rise-in group/card relative flex h-full flex-col gap-4 rounded-3xl border-2 bg-background p-3 shadow-retro transition-[translate,box-shadow] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-retro-lg"
     >
       <div className="relative aspect-video w-full overflow-hidden rounded-2xl border-2 bg-muted">
         {images.length > 0 ? (
@@ -111,6 +122,15 @@ export function ProjectCard({
           </div>
         )}
 
+        {onOpenDetails && (
+          <span
+            aria-hidden
+            className="absolute top-2 right-2 flex size-8 items-center justify-center rounded-full border-2 bg-background opacity-0 shadow-retro-sm transition-opacity group-hover/card:opacity-100"
+          >
+            <Maximize2 className="size-4" strokeWidth={2.5} />
+          </span>
+        )}
+
         <div className="absolute top-2 left-2">
           <Badge variant="secondary" className="shadow-retro-sm">
             <TypeIcon />
@@ -120,7 +140,20 @@ export function ProjectCard({
       </div>
 
       <div className="flex flex-1 flex-col gap-3 px-2 pb-2">
-        <h3 className="text-xl leading-tight font-bold">{title}</h3>
+        <h3 className="text-xl leading-tight font-bold">
+          {onOpenDetails ? (
+            <button
+              type="button"
+              onClick={onOpenDetails}
+              aria-label={`${detailsLabel}: ${title}`}
+              className="text-left after:absolute after:inset-0 after:rounded-3xl after:content-[''] hover:underline hover:decoration-2 hover:underline-offset-4"
+            >
+              {title}
+            </button>
+          ) : (
+            title
+          )}
+        </h3>
         <p className="text-sm leading-relaxed text-muted-foreground">
           {description}
         </p>
@@ -133,8 +166,20 @@ export function ProjectCard({
           ))}
         </div>
 
-        {(githubUrl || deployUrl) && (
-          <div className="flex flex-wrap gap-3 pt-2">
+        {(githubUrl || deployUrl || onOpenDetails) && (
+          <div className="relative z-10 flex flex-wrap gap-3 pt-2">
+            {onOpenDetails && (
+              <Button
+                variant="outline"
+                size="sm"
+                className="max-sm:h-10"
+                onClick={onOpenDetails}
+                tabIndex={-1}
+              >
+                <Maximize2 /> {detailsLabel}
+              </Button>
+            )}
+
             {githubUrl && (
               <Button variant="outline" size="sm" className="max-sm:h-10" asChild>
                 <a href={githubUrl} target="_blank" rel="noopener noreferrer">
