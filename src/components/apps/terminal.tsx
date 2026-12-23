@@ -519,7 +519,7 @@ export function TerminalApp({ onOpen }: AppProps) {
     <div
       ref={scrollRef}
       onClick={() => inputRef.current?.focus({ preventScroll: true })}
-      className="h-[min(28rem,60dvh)] cursor-text overflow-y-auto overscroll-contain bg-black p-4 font-mono text-[13px] leading-relaxed text-neutral-100 group-data-[snapped]/window:h-full max-sm:h-full sm:text-sm"
+      className="h-[min(28rem,60dvh)] cursor-text overflow-y-auto overscroll-contain crt-screen p-4 font-mono text-[13px] leading-relaxed group-data-[snapped]/window:h-full max-sm:h-full sm:text-sm"
     >
       {lines.map((line) => (
         <p key={line.id} className="break-words whitespace-pre-wrap">
@@ -529,7 +529,7 @@ export function TerminalApp({ onOpen }: AppProps) {
               {line.text}
             </>
           ) : (
-            <span className="text-neutral-300">{line.text}</span>
+            <span className="text-(--term-dim)">{line.text}</span>
           )}
         </p>
       ))}
@@ -545,7 +545,7 @@ export function TerminalApp({ onOpen }: AppProps) {
           autoCorrect="off"
           spellCheck={false}
           aria-label="terminal"
-          className="min-w-0 flex-1 bg-transparent text-base text-neutral-100 caret-white outline-none sm:text-sm"
+          className="min-w-0 flex-1 bg-transparent text-base text-(--term-fg) caret-(--term-fg) outline-none sm:text-sm"
         />
       </label>
     </div>
