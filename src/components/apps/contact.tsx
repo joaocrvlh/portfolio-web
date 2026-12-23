@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Github, Linkedin, Mail, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail, type IconType } from "@/components/pixel-icons";
 import { useTranslations } from "next-intl";
 import { AppHeading } from "@/components/apps/app-heading";
 import { socials } from "@/lib/links";
@@ -10,7 +10,7 @@ const links: {
   label: string;
   value: string;
   href: string;
-  icon: LucideIcon;
+  icon: IconType;
   external: boolean;
   tone: string;
 }[] = [
@@ -57,11 +57,11 @@ export function ContactApp() {
               href={href}
               {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
               className={cn(
-                "group flex items-center gap-3 rounded-full border-2 p-1.5 pr-4 shadow-retro-sm transition-[transform,box-shadow] hover:-translate-x-px hover:-translate-y-px hover:shadow-retro active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
+                "group flex items-center gap-3 border-2 p-1.5 pr-4 shadow-retro-sm transition-[transform,box-shadow] hover:-translate-x-px hover:-translate-y-px hover:shadow-retro active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
                 tone,
               )}
             >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 bg-background text-foreground">
+              <span className="flex size-10 shrink-0 items-center justify-center border-2 bg-background text-foreground">
                 <Icon className="size-5" />
               </span>
               <span className="min-w-0 flex-1">

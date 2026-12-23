@@ -8,7 +8,7 @@ import {
   Maximize2,
   Smartphone,
   FolderGit2,
-} from "lucide-react";
+} from "@/components/pixel-icons";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -100,13 +100,13 @@ export function ProjectCard({
             {images.length > 1 && (
               <div
                 aria-hidden
-                className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full border-2 bg-background px-2 py-1"
+                className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1.5 border-2 bg-background px-2 py-1"
               >
                 {images.map((_, i) => (
                   <span
                     key={i}
                     className={cn(
-                      "block h-1.5 rounded-full transition-all duration-300",
+                      "block h-1.5 transition-all duration-300",
                       i === currentIndex
                         ? "w-4 bg-foreground"
                         : "w-1.5 bg-muted-foreground/40",
@@ -125,7 +125,7 @@ export function ProjectCard({
         {onOpenDetails && (
           <span
             aria-hidden
-            className="absolute top-2 right-2 flex size-8 items-center justify-center rounded-full border-2 bg-background opacity-0 shadow-retro-sm transition-opacity group-hover/card:opacity-100"
+            className="absolute top-2 right-2 flex size-8 items-center justify-center border-2 bg-background opacity-0 shadow-retro-sm transition-opacity group-hover/card:opacity-100"
           >
             <Maximize2 className="size-4" strokeWidth={2.5} />
           </span>
@@ -193,7 +193,7 @@ export function ProjectCard({
                 <a href={deployUrl} target="_blank" rel="noopener noreferrer">
                   {deployLabel ??
                     (type === "Mobile" ? "APK / Demo" : "Live Demo")}
-                  <span className="flex size-5 items-center justify-center rounded-full border-2 bg-background text-foreground">
+                  <span className="flex size-5 items-center justify-center border-2 bg-background text-foreground">
                     <ArrowUpRight className="size-3" strokeWidth={3} />
                   </span>
                 </a>

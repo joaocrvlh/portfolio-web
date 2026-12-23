@@ -1,82 +1,70 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
+import { ChevronLeft, ChevronRight } from "@/components/pixel-icons";
 import { ProjectCard } from "@/components/ui/project-card";
 import { AppHeading } from "@/components/apps/app-heading";
+import { ProjectDetails } from "@/components/apps/project-details";
 import type { AppProps } from "@/lib/apps";
+import { findProject, projects } from "@/lib/projects";
 
-export const projects = [
-  {
-    id: 1,
-    slug: "pet-ieg-admin",
-    type: "Web" as const,
-    tags: ["React", "Shadcn UI", "Zustand", "TanStack", "Resend", "Supabase"],
-    images: [
-      "/images/projects/project-1/p1.jpeg",
-      "/images/projects/project-1/p1-1.jpeg",
-      "/images/projects/project-1/p1-2.jpeg",
-      "/images/projects/project-1/p1-3.jpeg",
-      "/images/projects/project-1/p1-4.jpeg",
-      "/images/projects/project-1/p1-5.jpeg",
-    ],
-    githubUrl: undefined,
-    deployUrl: "https://www.petieg.site/agendamento-monitoria",
-  },
-  {
-    id: 2,
-    slug: "sigas",
-    type: "Web" as const,
-    tags: ["React", "Shadcn UI", "Zustand", "TanStack"],
-    images: [
-      "/images/projects/project-2/p2-1.jpeg",
-      "/images/projects/project-2/p2-11.jpeg",
-      "/images/projects/project-2/p2-3.jpeg",
-      "/images/projects/project-2/p2-4.jpeg",
-      "/images/projects/project-2/p2-5.jpeg",
-    ],
-    githubUrl: undefined,
-    deployUrl: undefined,
-  },
-  {
-    id: 3,
-    slug: "iron-tracker",
-    type: "Mobile" as const,
-    tags: ["React Native", "Expo"],
-    images: [
-      "/images/projects/project-3/p3-1.jpeg",
-      "/images/projects/project-3/p3-2.jpeg",
-      "/images/projects/project-3/p3-3.jpeg",
-      "/images/projects/project-3/p3-4.jpeg",
-      "/images/projects/project-3/p3-5.jpeg",
-      "/images/projects/project-3/p3-6.jpeg",
-      "/images/projects/project-3/p3-7.jpeg",
-      "/images/projects/project-3/p3-8.jpeg",
-      "/images/projects/project-3/p3-9.jpeg",
-    ],
-    githubUrl: "https://github.com/JaumCarvalho/iron-tracker.git",
-    deployUrl: "https://github.com/JaumCarvalho/iron-tracker/releases/tag/v1",
-  },
-  {
-    id: 4,
-    slug: "geotour",
-    type: "Mobile" as const,
-    tags: ["React Native", "Expo"],
-    images: [
-      "/images/projects/project-4/p-4.jpeg",
-      "/images/projects/project-4/p4-1.jpeg",
-      "/images/projects/project-4/p4-2.jpeg",
-      "/images/projects/project-4/p4-3.jpeg",
-    ],
-    githubUrl: "https://github.com/JaumCarvalho/geotour",
-    deployUrl: "https://github.com/JaumCarvalho/geotour/releases/tag/v1.0.0",
-  },
-];
+export { projects };
 
-export function WorksApp({ onOpen }: AppProps) {
+
+export function WorksApp({ onOpen, arg }: AppProps) {
   const t = useTranslations("Projects");
+  const current = findProject(arg);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // Each view starts at the top, like navigating to a new folder.
+  useEffect(() => {
+    const body = rootRef.current?.parentElement;
+    if (body) body.scrollTop = 0;
+  }, [current?.slug]);
+
+  if (current) {
+    const back = () => onOpen("works", "");
+    return (
+      <div ref={rootRef} key={current.slug} className="animate-in fade-in space-y-5 duration-200">
+        <nav
+          aria-label={t("details.breadcrumb")}
+          className="flex items-center gap-2 border-b-[3px] pb-2 font-pixel text-lg sm:text-xl"
+        >
+          <button
+            type="button"
+            onClick={back}
+            aria-label={t("details.back")}
+            title={t("details.back")}
+            className="flex size-8 shrink-0 items-center justify-center border-2 bg-background shadow-retro-sm hover:bg-foreground hover:text-background active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+          >
+            <ChevronLeft className="size-5" />
+          </button>
+          <ol className="flex min-w-0 items-center gap-1.5">
+            <li>
+              <button
+                type="button"
+                onClick={back}
+                className="px-1 hover:bg-foreground hover:text-background"
+              >
+                {t("title")}
+              </button>
+            </li>
+            <li aria-hidden>
+              <ChevronRight className="size-5" />
+            </li>
+            <li aria-current="page" className="min-w-0 truncate bg-foreground px-1 text-background">
+              {t(`items.${current.id - 1}.title`)}
+            </li>
+          </ol>
+        </nav>
+        <ProjectDetails project={current} />
+      </div>
+    );
+  }
 
   return (
-    <div className="space-y-6">
+    <div ref={rootRef} className="animate-in fade-in space-y-6 duration-200">
       <AppHeading>{t("title")}</AppHeading>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -91,7 +79,7 @@ export function WorksApp({ onOpen }: AppProps) {
             deployUrl={project.deployUrl}
             type={project.type}
             delay={0.1 + i * 0.08}
-            onOpenDetails={() => onOpen("project", project.slug)}
+            onOpenDetails={() => onOpen("works", project.slug)}
             detailsLabel={t("actions.details")}
             codeLabel={t("actions.code")}
             deployLabel={

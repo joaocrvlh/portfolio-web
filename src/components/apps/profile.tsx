@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail } from "@/components/pixel-icons";
 import { useTranslations } from "next-intl";
 import Typewriter from "typewriter-effect";
 import { AppHeading } from "@/components/apps/app-heading";
@@ -44,14 +44,14 @@ export function ProfileApp() {
           alt="João Carvalho"
           width={176}
           height={176}
-          className="size-36 shrink-0 rounded-full border-2 bg-accent object-cover shadow-retro sm:size-44"
+          className="size-36 shrink-0 border-2 bg-accent object-cover shadow-retro sm:size-44"
         />
 
         <div className="min-w-0 space-y-3 text-center sm:text-left">
-          <span className="inline-block rounded-full border-2 bg-primary px-3 py-0.5 text-[11px] font-bold tracking-wide text-primary-foreground uppercase">
+          <span className="inline-block border-2 bg-primary px-3 py-0.5 text-[11px] font-bold tracking-wide text-primary-foreground uppercase">
             João Carvalho · v1.0
           </span>
-          <h2 className="min-h-[2.2em] text-3xl leading-[1.1] font-extrabold tracking-tight sm:text-4xl">
+          <h2 className="min-h-[2.2em] text-3xl leading-[1.1] font-bold sm:text-4xl">
             <Typewriter
               options={{
                 strings: [t("typewriter.0"), t("typewriter.1"), t("typewriter.2")],
@@ -73,7 +73,7 @@ export function ProfileApp() {
                 aria-label={label}
                 {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
                 className={cn(
-                  "flex size-9 items-center justify-center rounded-full border-2 shadow-retro-sm transition-transform hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
+                  "flex size-9 items-center justify-center border-2 shadow-retro-sm transition-transform hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
                   tone,
                 )}
               >

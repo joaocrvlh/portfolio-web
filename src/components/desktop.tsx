@@ -4,23 +4,22 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Briefcase,
-  FileText,
   Folder,
   Gamepad2,
   Layers,
   Mail,
   SquareTerminal,
   UserRound,
-  type LucideIcon,
-} from "lucide-react";
+  type IconType,
+} from "@/components/pixel-icons";
 import { useTranslations } from "next-intl";
-import { DesktopIcon, type IconTone } from "@/components/retro/desktop-icon";
+import { DesktopIcon } from "@/components/retro/desktop-icon";
 import { OsWindow, type WindowLabels } from "@/components/retro/os-window";
 import { BootWindow } from "@/components/retro/boot-window";
 import { Taskbar } from "@/components/retro/taskbar";
 import { ProfileApp } from "@/components/apps/profile";
-import { WorksApp, projects } from "@/components/apps/works";
-import { ProjectDetailsApp } from "@/components/apps/project-details";
+import { WorksApp } from "@/components/apps/works";
+import { findProject } from "@/lib/projects";
 import { ExperienceApp } from "@/components/apps/experience";
 import { StackApp, stackCategories } from "@/components/apps/stack";
 import { ContactApp } from "@/components/apps/contact";
@@ -35,11 +34,9 @@ const BOOT_KEY = "portfolio-booted";
 const apps: Record<
   AppId,
   {
-    icon: LucideIcon;
-    tone: IconTone;
+    icon: IconType;
     label: string;
     path: string;
-    bar: string;
     width: string;
     body?: string;
     Content: (props: AppProps) => React.ReactNode;
@@ -47,81 +44,57 @@ const apps: Record<
 > = {
   profile: {
     icon: UserRound,
-    tone: "green",
     label: "about",
     path: "profile",
-    bar: "bg-foreground text-background",
     width: "w-[min(44rem,100%)]",
     Content: ProfileApp,
   },
   works: {
     icon: Folder,
-    tone: "accent",
     label: "projects",
     path: "works",
-    bar: "bg-foreground text-background",
     width: "w-[min(62rem,100%)]",
     Content: WorksApp,
   },
   experience: {
     icon: Briefcase,
-    tone: "red",
     label: "experience",
     path: "experience",
-    bar: "bg-foreground text-background",
     width: "w-[min(40rem,100%)]",
     Content: ExperienceApp,
   },
   stack: {
     icon: Layers,
-    tone: "pink",
     label: "stack",
     path: "stack",
-    bar: "bg-foreground text-background",
     width: "w-[min(52rem,100%)]",
     Content: StackApp,
   },
   contact: {
     icon: Mail,
-    tone: "cream",
     label: "contact",
     path: "contact",
-    bar: "bg-foreground text-background",
     width: "w-[min(30rem,100%)]",
     Content: ContactApp,
   },
   terminal: {
     icon: SquareTerminal,
-    tone: "green",
     label: "terminal",
     path: "terminal",
-    bar: "bg-foreground text-background",
     width: "w-[min(46rem,100%)]",
     body: "p-0 sm:p-0",
     Content: TerminalApp,
   },
   game: {
     icon: Gamepad2,
-    tone: "pink",
     label: "game",
     path: "arcade",
-    bar: "bg-foreground text-background",
     width: "w-[min(28rem,100%)]",
     Content: GameApp,
   },
-  project: {
-    icon: FileText,
-    tone: "accent",
-    label: "project",
-    path: "works",
-    bar: "bg-foreground text-background",
-    width: "w-[min(60rem,100%)]",
-    Content: ProjectDetailsApp,
-  },
 };
 
-const projectFor = (arg?: string) =>
-  projects.find((p) => p.slug === arg) ?? projects[0];
+
 
 const leftIcons: AppId[] = ["profile", "works", "experience", "terminal"];
 const rightIcons: AppId[] = ["stack", "contact", "game"];
@@ -142,7 +115,6 @@ interface OpenWindow {
 export function Desktop() {
   const t = useTranslations("Desktop");
   const tNav = useTranslations("Navbar");
-  const tProjects = useTranslations("Projects");
   const [phase, setPhase] = useState<"init" | "boot" | "ready">("init");
   const [windows, setWindows] = useState<OpenWindow[]>([]);
   const topZ = useRef(10);
@@ -251,15 +223,12 @@ export function Desktop() {
     restore: t("restore"),
   };
 
-  const titleFor = (w: OpenWindow) =>
-    w.id === "project"
-      ? `C:\\JOAO\\works\\${projectFor(w.arg).slug}`
+  const titleFor = (w: OpenWindow) => {
+    const project = w.id === "works" ? findProject(w.arg) : undefined;
+    return project
+      ? `C:\\JOAO\\works\\${project.slug}`
       : `C:\\JOAO\\${apps[w.id].path}`;
-
-  const labelFor = (w: OpenWindow) =>
-    w.id === "project"
-      ? tProjects(`items.${projectFor(w.arg).id - 1}.title`)
-      : tNav(apps[w.id].label);
+  };
 
   const selectTask = (id: AppId) => {
     const w = visible.find((v) => v.id === id);
@@ -288,7 +257,6 @@ export function Desktop() {
           key={id}
           label={tNav(app.label)}
           icon={app.icon}
-          tone={app.tone}
           active={openIds.has(id)}
           delay={baseDelay + i * 0.1}
           onClick={() => openApp(id)}
@@ -303,7 +271,7 @@ export function Desktop() {
         {ready && (
           <p
             style={{ animationDelay: "0.7s" }}
-            className="animate-rise-in mt-3 font-mono text-xs font-bold tracking-[0.3em] text-wordmark uppercase sm:text-sm"
+            className="animate-rise-in mt-3 border-2 border-wordmark bg-desktop px-3 py-1 font-pixel text-sm font-semibold tracking-[0.25em] text-wordmark uppercase shadow-retro-sm sm:text-base"
           >
             joaocrvlh.dev
           </p>
@@ -348,7 +316,7 @@ export function Desktop() {
               offset={w.offset}
               constraintsRef={areaRef}
               className={app.width}
-              barClassName={app.bar}
+              active={focused?.id === w.id}
               bodyClassName={app.body}
               compact={compact}
               onFocus={() => openApp(w.id)}
@@ -369,7 +337,7 @@ export function Desktop() {
         <Taskbar
           items={visible.map((w) => ({
             id: w.id,
-            label: labelFor(w),
+            label: tNav(apps[w.id].label),
             icon: apps[w.id].icon,
             minimized: !!w.minimized,
           }))}

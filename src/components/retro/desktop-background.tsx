@@ -1,38 +1,39 @@
+const svg = (d: string) =>
+  `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 500' preserveAspectRatio='none'><path d='${d}'/></svg>`,
+  )}")`;
+
+const FAR =
+  "M0 250L70 215L130 232L210 140L250 162L330 70L372 112L425 95L495 180L560 160L640 222L715 150L780 172L860 88L905 112L965 52L1025 130L1085 112L1145 170L1200 150V500H0Z";
+const NEAR =
+  "M0 370L85 322L165 345L255 268L318 292L398 228L468 282L540 260L618 322L700 292L778 336L858 270L928 302L1010 240L1080 292L1150 280L1200 312V500H0Z";
+const GROUND =
+  "M0 448L190 428L410 452L640 422L860 448L1060 426L1200 442V500H0Z";
+
+const layers = [
+  { d: FAR, className: "dither-25" },
+  { d: NEAR, className: "dither-50" },
+  { d: GROUND, className: "dither-solid" },
+];
+
 export function DesktopBackground() {
   return (
-    <>
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-desktop"
-      >
-        <svg
-          className="animate-drift absolute -inset-[6%] h-[112%] w-[112%]"
-          viewBox="0 0 1000 800"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          <path
-            fill="var(--wave-1)"
-            d="M-100 120 C 120 40, 300 260, 560 170 S 920 -20, 1100 90 L1100 330 C 900 230, 780 420, 520 380 S 140 250, -100 360 Z"
-          />
-          <path
-            fill="var(--wave-2)"
-            d="M-100 520 C 160 430, 320 640, 600 560 S 900 420, 1100 520 L1100 900 L-100 900 Z"
-          />
-          <path
-            fill="var(--wave-1)"
-            d="M-100 700 C 200 620, 400 780, 700 700 S 950 640, 1100 700 L1100 900 L-100 900 Z"
-          />
-        </svg>
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-desktop"
+    >
+      {layers.map(({ d, className }) => (
         <div
-          className="absolute inset-0"
+          key={d}
+          className={`absolute inset-x-0 bottom-0 h-[min(62%,75vw)] ${className}`}
           style={{
-            backgroundImage:
-              "radial-gradient(var(--grid-line) 1.5px, transparent 1.6px)",
-            backgroundSize: "20px 20px",
+            maskImage: svg(d),
+            maskSize: "100% 100%",
+            WebkitMaskImage: svg(d),
+            WebkitMaskSize: "100% 100%",
           }}
         />
-      </div>
-      <div aria-hidden className="grain" />
-    </>
+      ))}
+    </div>
   );
 }

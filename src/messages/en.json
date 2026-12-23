@@ -10,8 +10,7 @@
     "about": "About",
     "contact": "Contact",
     "terminal": "Terminal",
-    "game": "Arcade",
-    "project": "Project"
+    "game": "Arcade"
   },
   "Desktop": {
     "close": "Close window",
@@ -93,7 +92,8 @@
       "close": "Close viewer",
       "highlights": "Highlights",
       "stack": "Tech stack",
-      "all": "All projects"
+      "breadcrumb": "Breadcrumb",
+      "back": "Back to Projects"
     }
   },
   "Stack": {

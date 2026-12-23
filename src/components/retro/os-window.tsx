@@ -11,7 +11,7 @@ import {
   type RefObject,
 } from "react";
 import { motion, useMotionValue } from "framer-motion";
-import { Copy, Minus, Square, X } from "lucide-react";
+import { Copy, Minus, Square, X } from "@/components/pixel-icons";
 import { cn } from "@/lib/utils";
 
 export type WindowMode = "normal" | "max" | "left" | "right";
@@ -34,7 +34,8 @@ interface OsWindowProps {
   offset: { x: number; y: number };
   constraintsRef: RefObject<HTMLElement | null>;
   className?: string;
-  barClassName?: string;
+  /** Focused window: striped title bar, like a classic 1-bit desktop. */
+  active?: boolean;
   bodyClassName?: string;
   compact?: boolean;
   closing?: boolean;
@@ -82,7 +83,7 @@ function DeferredContent({ children }: { children: ReactNode }) {
 }
 
 const controlButton =
-  "flex shrink-0 items-center justify-center rounded-full border-2 bg-background text-foreground transition-transform hover:bg-foreground hover:text-background active:scale-90";
+  "flex shrink-0 items-center justify-center border-2 bg-background text-foreground hover:bg-foreground hover:text-background active:translate-y-px";
 
 export function OsWindow({
   title,
@@ -94,7 +95,7 @@ export function OsWindow({
   offset,
   constraintsRef,
   className,
-  barClassName = "bg-secondary text-secondary-foreground",
+  active = true,
   bodyClassName,
   compact = false,
   closing = false,
@@ -322,7 +323,7 @@ export function OsWindow({
         <div
           aria-hidden
           className={cn(
-            "animate-in fade-in zoom-in-95 absolute rounded-2xl border-2 border-dashed bg-foreground/10 transition-all duration-200 ease-out",
+            "animate-in fade-in zoom-in-95 dither-25 absolute border-2 border-dashed transition-all duration-200 ease-out",
             snapClasses[preview],
           )}
         />
@@ -340,7 +341,7 @@ export function OsWindow({
           if (closing && e.target === e.currentTarget) onClosed();
         }}
         className={cn(
-          "group/window pointer-events-auto flex max-h-full flex-col overflow-hidden rounded-2xl border-2 bg-background shadow-retro-lg outline-none sm:max-h-[calc(100%-3rem)]",
+          "group/window pointer-events-auto flex max-h-full flex-col overflow-hidden border-2 bg-background shadow-retro-lg outline-none sm:max-h-[calc(100%-3rem)]",
           className,
           compact && "size-full transform-none! sm:max-h-full",
           snapped &&
@@ -355,16 +356,24 @@ export function OsWindow({
           onPointerCancel={onBarPointerEnd}
           onDoubleClick={compact ? undefined : toggleMax}
           className={cn(
-            "flex shrink-0 items-center justify-between gap-3 border-b-2 pr-1.5 pl-4 select-none",
+            "flex shrink-0 items-center border-b-2 bg-background px-2 text-foreground select-none",
+            active && "title-stripes",
             compact
               ? "h-12"
-              : "h-10 cursor-grab touch-none active:cursor-grabbing",
-            barClassName,
+              : "h-9 cursor-grab touch-none active:cursor-grabbing",
           )}
         >
-          <span className="truncate font-mono text-sm font-bold">{title}</span>
+          <span
+            className={cn(
+              "min-w-0 truncate bg-background px-2 font-pixel text-sm font-semibold sm:text-base",
+              !active && "text-muted-foreground",
+            )}
+          >
+            {title}
+          </span>
+          <span className="min-w-3 flex-1" />
           <div
-            className="flex shrink-0 items-center gap-1.5"
+            className="flex shrink-0 items-center gap-1.5 bg-background pl-2"
             onPointerDown={(e) => e.stopPropagation()}
             onDoubleClick={(e) => e.stopPropagation()}
           >
@@ -375,21 +384,21 @@ export function OsWindow({
                   aria-label={labels.minimize}
                   title={labels.minimize}
                   onClick={onMinimize}
-                  className={cn(controlButton, "size-7")}
+                  className={cn(controlButton, "size-6")}
                 >
-                  <Minus className="size-4" strokeWidth={3} aria-hidden />
+                  <Minus className="size-4" aria-hidden />
                 </button>
                 <button
                   type="button"
                   aria-label={snapped ? labels.restore : labels.maximize}
                   title={snapped ? labels.restore : labels.maximize}
                   onClick={toggleMax}
-                  className={cn(controlButton, "size-7")}
+                  className={cn(controlButton, "size-6")}
                 >
                   {snapped ? (
-                    <Copy className="size-3.5 -scale-x-100" strokeWidth={3} aria-hidden />
+                    <Copy className="size-4" aria-hidden />
                   ) : (
-                    <Square className="size-3.5" strokeWidth={3} aria-hidden />
+                    <Square className="size-4" aria-hidden />
                   )}
                 </button>
               </>
@@ -399,9 +408,9 @@ export function OsWindow({
               aria-label={labels.close}
               title={labels.close}
               onClick={onClose}
-              className={cn(controlButton, compact ? "size-10" : "size-7")}
+              className={cn(controlButton, compact ? "size-9" : "size-6")}
             >
-              <X className="size-4" strokeWidth={3} aria-hidden />
+              <X className="size-4" aria-hidden />
             </button>
           </div>
         </div>

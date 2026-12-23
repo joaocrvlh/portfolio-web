@@ -6,8 +6,8 @@ import {
   LayoutGrid,
   Linkedin,
   Mail,
-  type LucideIcon,
-} from "lucide-react";
+  type IconType,
+} from "@/components/pixel-icons";
 import { LangSwitcher } from "@/components/lang-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Clock } from "@/components/retro/clock";
@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 export interface TaskbarItem {
   id: string;
   label: string;
-  icon: LucideIcon;
+  icon: IconType;
   minimized?: boolean;
 }
 
@@ -96,9 +96,9 @@ export function Taskbar({
             alt=""
             width={28}
             height={28}
-            className="size-7 rounded-full border-2 object-cover"
+            className="size-7 border-2 object-cover"
           />
-          <span className="font-mono text-xs font-bold">joaocrvlh.dev</span>
+          <span className="font-pixel text-sm">joaocrvlh.dev</span>
         </span>
         {items.map(({ id, label, icon: Icon, minimized }) => (
           <button
@@ -109,7 +109,7 @@ export function Taskbar({
             onClick={() => onSelect(id)}
             aria-pressed={focusedId === id}
             className={cn(
-              "relative flex h-9 shrink-0 items-center gap-2 rounded-full border-2 px-3 text-xs font-bold transition-[background-color,color,translate,box-shadow] active:translate-x-0.5 active:translate-y-0.5",
+              "relative flex h-9 shrink-0 items-center gap-2 border-2 px-2.5 font-pixel text-sm transition-[background-color,color,translate,box-shadow] active:translate-x-0.5 active:translate-y-0.5",
               focusedId === id
                 ? "bg-foreground text-background"
                 : minimized
@@ -118,7 +118,14 @@ export function Taskbar({
             )}
           >
             <Icon className="size-4" aria-hidden />
-            <span className="hidden max-w-32 truncate xl:inline">{label}</span>
+            <span
+              className={cn(
+                "hidden max-w-32 truncate",
+                items.length <= 3 && "xl:inline",
+              )}
+            >
+              {label}
+            </span>
             {minimized && <span className="sr-only">({minimizedLabel})</span>}
           </button>
         ))}

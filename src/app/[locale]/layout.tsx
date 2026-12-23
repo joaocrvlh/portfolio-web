@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, Space_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Pixelify_Sans } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -7,16 +7,16 @@ import { MotionProvider } from "@/components/motion-provider";
 import { DesktopBackground } from "@/components/retro/desktop-background";
 import "../globals.css";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  variable: "--font-poppins",
-  weight: ["400", "500", "600", "700", "800"],
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-plex-mono",
+  weight: ["400", "500", "600", "700"],
 });
 
-const spaceMono = Space_Mono({
-  subsets: ["latin"],
-  variable: "--font-space-mono",
-  weight: ["400", "700"],
+const pixelify = Pixelify_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-pixelify",
+  weight: ["400", "500", "600", "700"],
 });
 
 export const viewport: Viewport = {
@@ -25,8 +25,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#a7b593" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };
 
@@ -54,7 +54,7 @@ export default async function RootLayout({ children, params }: Props) {
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className={`${poppins.variable} ${spaceMono.variable}`}>
+      <body className={`${plexMono.variable} ${pixelify.variable}`}>
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
             attribute="class"

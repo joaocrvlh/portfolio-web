@@ -10,8 +10,7 @@
     "about": "Sobre",
     "contact": "Contato",
     "terminal": "Terminal",
-    "game": "Arcade",
-    "project": "Projeto"
+    "game": "Arcade"
   },
   "Desktop": {
     "close": "Fechar janela",
@@ -93,7 +92,8 @@
       "close": "Fechar visualização",
       "highlights": "Destaques",
       "stack": "Tecnologias",
-      "all": "Todos os projetos"
+      "breadcrumb": "Navegação",
+      "back": "Voltar para Projetos"
     }
   },
   "Stack": {

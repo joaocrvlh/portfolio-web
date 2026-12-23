@@ -176,7 +176,7 @@ export function RunnerGame() {
         />
         {status !== "playing" && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-background/85 px-4 text-center">
-            <p className="text-2xl font-extrabold">
+            <p className="font-pixel text-2xl font-bold">
               {status === "over" ? t("over") : t("games.runner")}
             </p>
             <Button

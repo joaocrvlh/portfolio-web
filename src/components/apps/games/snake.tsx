@@ -7,7 +7,7 @@ import {
   type KeyboardEvent,
   type TouchEvent,
 } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "@/components/pixel-icons";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { themeColors } from "@/components/apps/games/theme-colors";
@@ -256,7 +256,7 @@ export function SnakeGame() {
         />
         {status !== "playing" && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background/85 px-4 text-center">
-            <p className="text-3xl font-extrabold">
+            <p className="font-pixel text-3xl font-bold">
               {status === "over" ? t("over") : t("games.snake")}
             </p>
             {status === "over" && (

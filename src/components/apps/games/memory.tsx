@@ -123,7 +123,7 @@ export function MemoryGame() {
 
         {won && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-xl bg-background/90 px-4 text-center">
-            <p className="text-2xl font-extrabold">
+            <p className="font-pixel text-2xl font-bold">
               {t("memory.won", { moves })}
             </p>
             <Button onClick={restart}>{t("restart")}</Button>

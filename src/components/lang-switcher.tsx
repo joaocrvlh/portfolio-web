@@ -1,6 +1,6 @@
 import { usePathname, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Languages } from "lucide-react";
+import { Languages } from "@/components/pixel-icons";
 import {
   DropdownMenu,
   DropdownMenuContent,
