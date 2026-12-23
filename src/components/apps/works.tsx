@@ -3,10 +3,12 @@
 import { useTranslations } from "next-intl";
 import { ProjectCard } from "@/components/ui/project-card";
 import { AppHeading } from "@/components/apps/app-heading";
+import type { AppProps } from "@/lib/apps";
 
 export const projects = [
   {
     id: 1,
+    slug: "pet-ieg-admin",
     type: "Web" as const,
     tags: ["React", "Shadcn UI", "Zustand", "TanStack", "Resend", "Supabase"],
     images: [
@@ -22,6 +24,7 @@ export const projects = [
   },
   {
     id: 2,
+    slug: "sigas",
     type: "Web" as const,
     tags: ["React", "Shadcn UI", "Zustand", "TanStack"],
     images: [
@@ -36,6 +39,7 @@ export const projects = [
   },
   {
     id: 3,
+    slug: "iron-tracker",
     type: "Mobile" as const,
     tags: ["React Native", "Expo"],
     images: [
@@ -54,6 +58,7 @@ export const projects = [
   },
   {
     id: 4,
+    slug: "geotour",
     type: "Mobile" as const,
     tags: ["React Native", "Expo"],
     images: [
@@ -67,7 +72,7 @@ export const projects = [
   },
 ];
 
-export function WorksApp() {
+export function WorksApp({ onOpen }: AppProps) {
   const t = useTranslations("Projects");
 
   return (
@@ -86,6 +91,8 @@ export function WorksApp() {
             deployUrl={project.deployUrl}
             type={project.type}
             delay={0.1 + i * 0.08}
+            onOpenDetails={() => onOpen("project", project.slug)}
+            detailsLabel={t("actions.details")}
             codeLabel={t("actions.code")}
             deployLabel={
               project.type === "Mobile"

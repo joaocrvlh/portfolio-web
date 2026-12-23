@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Briefcase,
+  FileText,
   Folder,
   Gamepad2,
   Layers,
@@ -14,11 +15,12 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { DesktopIcon, type IconTone } from "@/components/retro/desktop-icon";
-import { OsWindow } from "@/components/retro/os-window";
+import { OsWindow, type WindowLabels } from "@/components/retro/os-window";
 import { BootWindow } from "@/components/retro/boot-window";
 import { Taskbar } from "@/components/retro/taskbar";
 import { ProfileApp } from "@/components/apps/profile";
-import { WorksApp } from "@/components/apps/works";
+import { WorksApp, projects } from "@/components/apps/works";
+import { ProjectDetailsApp } from "@/components/apps/project-details";
 import { ExperienceApp } from "@/components/apps/experience";
 import { StackApp, stackCategories } from "@/components/apps/stack";
 import { ContactApp } from "@/components/apps/contact";
@@ -107,7 +109,19 @@ const apps: Record<
     width: "w-[min(28rem,100%)]",
     Content: GameApp,
   },
+  project: {
+    icon: FileText,
+    tone: "accent",
+    label: "project",
+    path: "works",
+    bar: "bg-foreground text-background",
+    width: "w-[min(60rem,100%)]",
+    Content: ProjectDetailsApp,
+  },
 };
+
+const projectFor = (arg?: string) =>
+  projects.find((p) => p.slug === arg) ?? projects[0];
 
 const leftIcons: AppId[] = ["profile", "works", "experience", "terminal"];
 const rightIcons: AppId[] = ["stack", "contact", "game"];
@@ -122,11 +136,13 @@ interface OpenWindow {
   z: number;
   offset: { x: number; y: number };
   closing?: boolean;
+  minimized?: boolean;
 }
 
 export function Desktop() {
   const t = useTranslations("Desktop");
   const tNav = useTranslations("Navbar");
+  const tProjects = useTranslations("Projects");
   const [phase, setPhase] = useState<"init" | "boot" | "ready">("init");
   const [windows, setWindows] = useState<OpenWindow[]>([]);
   const topZ = useRef(10);
@@ -141,10 +157,18 @@ export function Desktop() {
       if (existing) {
         const onTop = ws.every((w) => w.z <= existing.z);
         const sameArg = arg === undefined || arg === existing.arg;
-        if (onTop && sameArg && !existing.closing) return ws;
+        if (onTop && sameArg && !existing.closing && !existing.minimized) {
+          return ws;
+        }
         return ws.map((w) =>
           w.id === id
-            ? { ...w, z, closing: false, ...(arg !== undefined && { arg }) }
+            ? {
+                ...w,
+                z,
+                closing: false,
+                minimized: false,
+                ...(arg !== undefined && { arg }),
+              }
             : w,
         );
       }
@@ -178,6 +202,12 @@ export function Desktop() {
     [removeClosed],
   );
 
+  const minimizeApp = useCallback((id: AppId) => {
+    setWindows((ws) =>
+      ws.map((w) => (w.id === id ? { ...w, minimized: true } : w)),
+    );
+  }, []);
+
   const closeAll = useCallback(() => {
     setWindows((ws) => ws.map((w) => ({ ...w, closing: true })));
     setTimeout(() => removeClosed(), 500);
@@ -209,9 +239,33 @@ export function Desktop() {
   }, [openApp]);
 
   const visible = windows.filter((w) => !w.closing);
-  const focused = visible.length
-    ? visible.reduce((a, b) => (b.z > a.z ? b : a))
+  const shown = visible.filter((w) => !w.minimized);
+  const focused = shown.length
+    ? shown.reduce((a, b) => (b.z > a.z ? b : a))
     : null;
+
+  const windowLabels: WindowLabels = {
+    close: t("close"),
+    minimize: t("minimize"),
+    maximize: t("maximize"),
+    restore: t("restore"),
+  };
+
+  const titleFor = (w: OpenWindow) =>
+    w.id === "project"
+      ? `C:\\JOAO\\works\\${projectFor(w.arg).slug}`
+      : `C:\\JOAO\\${apps[w.id].path}`;
+
+  const labelFor = (w: OpenWindow) =>
+    w.id === "project"
+      ? tProjects(`items.${projectFor(w.arg).id - 1}.title`)
+      : tNav(apps[w.id].label);
+
+  const selectTask = (id: AppId) => {
+    const w = visible.find((v) => v.id === id);
+    if (w && !w.minimized && focused?.id === id) minimizeApp(id);
+    else openApp(id);
+  };
 
   useEffect(() => {
     if (!focused) return;
@@ -288,8 +342,8 @@ export function Desktop() {
           return (
             <OsWindow
               key={w.id}
-              title={`C:\\JOAO\\${app.path}`}
-              closeLabel={t("close")}
+              title={titleFor(w)}
+              labels={windowLabels}
               zIndex={w.z}
               offset={w.offset}
               constraintsRef={areaRef}
@@ -299,6 +353,9 @@ export function Desktop() {
               compact={compact}
               onFocus={() => openApp(w.id)}
               closing={w.closing}
+              minimized={w.minimized}
+              taskId={w.id}
+              onMinimize={() => minimizeApp(w.id)}
               onClose={() => closeApp(w.id)}
               onClosed={() => removeClosed(w.id)}
             >
@@ -312,14 +369,16 @@ export function Desktop() {
         <Taskbar
           items={visible.map((w) => ({
             id: w.id,
-            label: tNav(apps[w.id].label),
+            label: labelFor(w),
             icon: apps[w.id].icon,
+            minimized: !!w.minimized,
           }))}
           focusedId={focused?.id ?? null}
-          onSelect={(id) => openApp(id as AppId)}
+          onSelect={(id) => selectTask(id as AppId)}
           compact={compact}
           onHome={closeAll}
           homeLabel={t("home")}
+          minimizedLabel={t("minimized")}
         />
       )}
     </main>

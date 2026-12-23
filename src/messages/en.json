@@ -10,12 +10,17 @@
     "about": "About",
     "contact": "Contact",
     "terminal": "Terminal",
-    "game": "Arcade"
+    "game": "Arcade",
+    "project": "Project"
   },
   "Desktop": {
     "close": "Close window",
     "skip": "Skip",
-    "home": "Show desktop"
+    "home": "Show desktop",
+    "minimize": "Minimize window",
+    "maximize": "Maximize window",
+    "restore": "Restore window",
+    "minimized": "minimized"
   },
   "Hero": {
     "typewriter": [
@@ -41,26 +46,55 @@
     "actions": {
       "code": "Code",
       "demo": "Live Demo",
-      "download": "Download APK"
+      "download": "Download APK",
+      "details": "Details"
     },
     "items": [
       {
         "title": "PET IEG Admin",
-        "description": "Web application for managing tutoring sessions for subjects in the Tutorial Education Program of the Institute of Engineering and Geosciences at UFOPA."
+        "description": "Web application for managing tutoring sessions for subjects in the Tutorial Education Program of the Institute of Engineering and Geosciences at UFOPA.",
+        "highlights": [
+          "Management of PET IEG subject tutoring sessions",
+          "Tutoring session scheduling for students"
+        ]
       },
       {
         "title": "SIGAS",
-        "description": "Web application for the Integrated Environmental and Social Management System, aimed at managing forms and field data collection."
+        "description": "Web application for the Integrated Environmental and Social Management System, aimed at managing forms and field data collection.",
+        "highlights": [
+          "Dynamic form management",
+          "Field data collection"
+        ]
       },
       {
         "title": "Iron Tracker",
-        "description": "Mobile application for workout tracking, performance analysis, and fitness progress gamification."
+        "description": "Mobile application for workout tracking, performance analysis, and fitness progress gamification.",
+        "highlights": [
+          "Workout logging",
+          "Performance analysis",
+          "Progress gamification"
+        ]
       },
       {
         "title": "GeoTour",
-        "description": "Mobile geotourism application with immersive geological exploration experiences of the Ponta de Pedras region, featuring 360° panoramic views."
+        "description": "Mobile geotourism application with immersive geological exploration experiences of the Ponta de Pedras region, featuring 360° panoramic views.",
+        "highlights": [
+          "Geological exploration of the Ponta de Pedras region",
+          "360° panoramic views"
+        ]
       }
-    ]
+    ],
+    "details": {
+      "gallery": "{title} screenshots",
+      "image": "{title}, image {n} of {total}",
+      "expand": "View image fullscreen",
+      "prev": "Previous image",
+      "next": "Next image",
+      "close": "Close viewer",
+      "highlights": "Highlights",
+      "stack": "Tech stack",
+      "all": "All projects"
+    }
   },
   "Stack": {
     "title": "My Stacks",
@@ -128,9 +162,9 @@
   },
   "Terminal": {
     "welcome": "joaocrvlh.dev terminal v1.0",
-    "hint": "Type 'help' to list the commands.",
+    "hint": "Type 'help' to list the commands or 'ls' to explore.",
     "notFound": "command not found: {cmd}. Type 'help' for the list.",
-    "openUsage": "usage: open <about|projects|experience|stack|contact|terminal|arcade>",
+    "openUsage": "usage: open <path> — e.g. open works/sigas, open arcade/snake",
     "opening": "opening {name}...",
     "playStart": "starting {name}...",
     "themeSet": "theme: {mode}",
@@ -147,8 +181,11 @@
       "experience": "where I've worked",
       "stack": "technologies I use",
       "contact": "how to reach me",
-      "ls": "list the desktop",
-      "open": "open a window",
+      "ls": "list a directory",
+      "cd": "change directory (.., ~, -)",
+      "pwd": "print the current directory",
+      "cat": "print a file",
+      "open": "open a window, project or link",
       "play": "play a game (snake, memory, tictactoe, runner)",
       "theme": "toggle light/dark",
       "lang": "switch language",
@@ -157,6 +194,15 @@
       "echo": "print text",
       "clear": "clear the screen"
     },
-    "playUsage": "usage: play [snake|memory|tictactoe|runner]"
+    "playUsage": "usage: play [snake|memory|tictactoe|runner]",
+    "catUsage": "usage: cat <file>",
+    "projectsHint": "tip: cd works && ls, or open <project> to see its details.",
+    "fs": {
+      "missing": "{cmd}: {path}: no such file or directory",
+      "notDir": "{cmd}: {path}: not a directory",
+      "isDir": "{cmd}: {path}: is a directory",
+      "binary": "{name}: executable file — use 'open {name}' or './{name}'",
+      "denied": "{path}: permission denied"
+    }
   }
 }

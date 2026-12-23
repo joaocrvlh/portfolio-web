@@ -10,12 +10,17 @@
     "about": "Sobre",
     "contact": "Contato",
     "terminal": "Terminal",
-    "game": "Arcade"
+    "game": "Arcade",
+    "project": "Projeto"
   },
   "Desktop": {
     "close": "Fechar janela",
     "skip": "Pular",
-    "home": "Mostrar área de trabalho"
+    "home": "Mostrar área de trabalho",
+    "minimize": "Minimizar janela",
+    "maximize": "Maximizar janela",
+    "restore": "Restaurar janela",
+    "minimized": "minimizada"
   },
   "Hero": {
     "typewriter": [
@@ -41,26 +46,55 @@
     "actions": {
       "code": "Código",
       "demo": "Demo Ao Vivo",
-      "download": "Baixar APK"
+      "download": "Baixar APK",
+      "details": "Detalhes"
     },
     "items": [
       {
         "title": "PET IEG Admin",
-        "description": "Aplicação web para gerencimento de monitorias de disciplinas do Programa de Educação Tutorial do Insituto de Engenharia e Geociências da UFOPA."
+        "description": "Aplicação web para gerencimento de monitorias de disciplinas do Programa de Educação Tutorial do Insituto de Engenharia e Geociências da UFOPA.",
+        "highlights": [
+          "Gerenciamento das monitorias das disciplinas do PET IEG",
+          "Agendamento de monitorias pelos estudantes"
+        ]
       },
       {
         "title": "SIGAS",
-        "description": "Aplicação web para o Sistema Integrado de Gestão Ambiental e social com o objetivo de gerenciar formulário e coleta de dados."
+        "description": "Aplicação web para o Sistema Integrado de Gestão Ambiental e social com o objetivo de gerenciar formulário e coleta de dados.",
+        "highlights": [
+          "Gestão de formulários dinâmicos",
+          "Coleta de dados em campo"
+        ]
       },
       {
         "title": "Iron Tracker",
-        "description": "Aplicativo mobile para rastreamento de treinos, análise de performance e gamificação de progresso fitness."
+        "description": "Aplicativo mobile para rastreamento de treinos, análise de performance e gamificação de progresso fitness.",
+        "highlights": [
+          "Registro de treinos",
+          "Análise de performance",
+          "Gamificação do progresso"
+        ]
       },
       {
         "title": "GeoTour",
-        "description": "Aplicativo mobile de geoturismo com experiências imersivas de exploração geológica da região de Ponta de Pedras com visualizações panorâmicas em 360°."
+        "description": "Aplicativo mobile de geoturismo com experiências imersivas de exploração geológica da região de Ponta de Pedras com visualizações panorâmicas em 360°.",
+        "highlights": [
+          "Exploração geológica da região de Ponta de Pedras",
+          "Visualizações panorâmicas em 360°"
+        ]
       }
-    ]
+    ],
+    "details": {
+      "gallery": "Capturas de tela de {title}",
+      "image": "{title}, imagem {n} de {total}",
+      "expand": "Ver imagem em tela cheia",
+      "prev": "Imagem anterior",
+      "next": "Próxima imagem",
+      "close": "Fechar visualização",
+      "highlights": "Destaques",
+      "stack": "Tecnologias",
+      "all": "Todos os projetos"
+    }
   },
   "Stack": {
     "title": "Minhas Stacks",
@@ -128,9 +162,9 @@
   },
   "Terminal": {
     "welcome": "terminal joaocrvlh.dev v1.0",
-    "hint": "Digite 'help' para listar os comandos.",
+    "hint": "Digite 'help' para listar os comandos ou 'ls' para explorar.",
     "notFound": "comando não encontrado: {cmd}. Digite 'help' para ver a lista.",
-    "openUsage": "uso: open <about|projects|experience|stack|contact|terminal|arcade>",
+    "openUsage": "uso: open <caminho> — ex.: open works/sigas, open arcade/snake",
     "opening": "abrindo {name}...",
     "playStart": "iniciando {name}...",
     "themeSet": "tema: {mode}",
@@ -147,8 +181,11 @@
       "experience": "onde já trabalhei",
       "stack": "tecnologias que eu uso",
       "contact": "como falar comigo",
-      "ls": "lista a área de trabalho",
-      "open": "abre uma janela",
+      "ls": "lista um diretório",
+      "cd": "entra em um diretório (.., ~, -)",
+      "pwd": "mostra o diretório atual",
+      "cat": "mostra o conteúdo de um arquivo",
+      "open": "abre uma janela, projeto ou link",
       "play": "joga um jogo (snake, memory, tictactoe, runner)",
       "theme": "alterna claro/escuro",
       "lang": "troca o idioma",
@@ -157,6 +194,15 @@
       "echo": "imprime um texto",
       "clear": "limpa a tela"
     },
-    "playUsage": "uso: play [snake|memory|tictactoe|runner]"
+    "playUsage": "uso: play [snake|memory|tictactoe|runner]",
+    "catUsage": "uso: cat <arquivo>",
+    "projectsHint": "dica: cd works && ls, ou open <projeto> para ver os detalhes.",
+    "fs": {
+      "missing": "{cmd}: {path}: arquivo ou diretório não encontrado",
+      "notDir": "{cmd}: {path}: não é um diretório",
+      "isDir": "{cmd}: {path}: é um diretório",
+      "binary": "{name}: arquivo executável — use 'open {name}' ou './{name}'",
+      "denied": "{path}: permissão negada"
+    }
   }
 }

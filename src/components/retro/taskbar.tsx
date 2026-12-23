@@ -18,6 +18,7 @@ export interface TaskbarItem {
   id: string;
   label: string;
   icon: LucideIcon;
+  minimized?: boolean;
 }
 
 interface TaskbarProps {
@@ -27,6 +28,7 @@ interface TaskbarProps {
   compact: boolean;
   onHome: () => void;
   homeLabel: string;
+  minimizedLabel: string;
 }
 
 const dock = [
@@ -60,6 +62,7 @@ export function Taskbar({
   compact,
   onHome,
   homeLabel,
+  minimizedLabel,
 }: TaskbarProps) {
   return (
     <div
@@ -97,21 +100,26 @@ export function Taskbar({
           />
           <span className="font-mono text-xs font-bold">joaocrvlh.dev</span>
         </span>
-        {items.map(({ id, label, icon: Icon }) => (
+        {items.map(({ id, label, icon: Icon, minimized }) => (
           <button
             key={id}
             type="button"
+            data-task-id={id}
+            title={label}
             onClick={() => onSelect(id)}
             aria-pressed={focusedId === id}
             className={cn(
-              "flex h-9 shrink-0 items-center gap-2 rounded-full border-2 px-3 text-xs font-bold transition-colors",
+              "relative flex h-9 shrink-0 items-center gap-2 rounded-full border-2 px-3 text-xs font-bold transition-[background-color,color,translate,box-shadow] active:translate-x-0.5 active:translate-y-0.5",
               focusedId === id
                 ? "bg-foreground text-background"
-                : "bg-background hover:bg-accent",
+                : minimized
+                  ? "border-dashed bg-muted text-muted-foreground hover:bg-accent hover:text-foreground"
+                  : "bg-background shadow-retro-sm hover:bg-accent active:shadow-none",
             )}
           >
             <Icon className="size-4" aria-hidden />
-            <span className="hidden 2xl:inline">{label}</span>
+            <span className="hidden max-w-32 truncate xl:inline">{label}</span>
+            {minimized && <span className="sr-only">({minimizedLabel})</span>}
           </button>
         ))}
       </div>
