@@ -26,7 +26,7 @@ export function Clock({ className }: { className?: string }) {
     <span
       suppressHydrationWarning
       className={cn(
-        "rounded-full border-2 bg-background px-3 py-0.5 font-mono text-xs font-bold tabular-nums",
+        "border-2 bg-background px-2 py-0.5 font-pixel text-sm tabular-nums shadow-retro-sm",
         className,
       )}
     >

@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useLocale, useTranslations } from "next-intl";
 import { stackCategories } from "@/components/apps/stack";
-import { projects } from "@/components/apps/works";
+import { projects } from "@/lib/projects";
 import type { AppId, AppProps } from "@/lib/apps";
 import { socials } from "@/lib/links";
 
@@ -55,8 +55,8 @@ const GAMES = ["snake", "memory", "tictactoe", "runner"];
 const OPEN_TARGETS: Record<string, Target> = {
   about: { app: "profile" },
   profile: { app: "profile" },
-  projects: { app: "works" },
-  works: { app: "works" },
+  projects: { app: "works", arg: "" },
+  works: { app: "works", arg: "" },
   experience: { app: "experience" },
   stack: { app: "stack" },
   contact: { app: "contact" },
@@ -65,7 +65,7 @@ const OPEN_TARGETS: Record<string, Target> = {
   game: { app: "game" },
   ...Object.fromEntries(GAMES.map((g) => [g, { app: "game" as AppId, arg: g }])),
   ...Object.fromEntries(
-    projects.map((p) => [p.slug, { app: "project" as AppId, arg: p.slug }]),
+    projects.map((p) => [p.slug, { app: "works" as AppId, arg: p.slug }]),
   ),
 };
 
@@ -166,11 +166,11 @@ export function TerminalApp({ onOpen }: AppProps) {
       {
         name: "works",
         dir: true,
-        open: { app: "works" },
+        open: { app: "works", arg: "" },
         children: projects.map((p) => ({
           name: p.slug,
           dir: true as const,
-          open: { app: "project" as AppId, arg: p.slug },
+          open: { app: "works" as AppId, arg: p.slug },
           children: [
             { name: "README.md", content: projectReadme(p) },
             ...(p.deployUrl

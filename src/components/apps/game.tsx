@@ -45,7 +45,7 @@ export function GameApp({ arg }: AppProps) {
               aria-selected={active}
               onClick={() => setPicked(game.id)}
               className={cn(
-                "rounded-full border-2 px-3 py-1 text-xs font-bold shadow-retro-sm transition-[translate,box-shadow,background-color] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
+                "border-2 px-3 py-1 text-xs font-bold shadow-retro-sm transition-[translate,box-shadow,background-color] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none",
                 active
                   ? "bg-foreground text-background"
                   : "bg-background hover:bg-accent",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Briefcase, Calendar } from "lucide-react";
+import { Briefcase, Calendar } from "@/components/pixel-icons";
 import { Badge } from "@/components/ui/badge";
 import { AppHeading } from "@/components/apps/app-heading";
 
@@ -28,8 +28,8 @@ export function ExperienceApp() {
             style={{ animationDelay: `${150 + index * 150}ms` }}
             className="animate-rise-in relative pl-8"
           >
-            <span className="absolute top-1 -left-[13px] flex size-6 items-center justify-center rounded-full border-2 bg-background">
-              <span className="animate-blink size-2.5 rounded-full bg-foreground" />
+            <span className="absolute top-1 -left-[13px] flex size-6 items-center justify-center border-2 bg-background">
+              <span className="animate-blink size-2.5 bg-foreground" />
             </span>
 
             <div className="flex flex-col gap-3">

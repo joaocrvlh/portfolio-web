@@ -5,8 +5,7 @@ export type AppId =
   | "stack"
   | "contact"
   | "terminal"
-  | "game"
-  | "project";
+  | "game";
 
 export interface AppProps {
   onOpen: (id: AppId, arg?: string) => void;

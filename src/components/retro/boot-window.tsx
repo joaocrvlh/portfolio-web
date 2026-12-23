@@ -49,7 +49,7 @@ export function BootWindow({ onDone }: { onDone: () => void }) {
           <p className="font-mono text-xs font-bold tracking-wide text-accent-text uppercase">
             João Carvalho · v1.0
           </p>
-          <p className="text-2xl leading-tight font-black tracking-tight sm:text-3xl">
+          <p className="font-pixel text-2xl leading-tight font-bold sm:text-3xl">
             joaocrvlh.dev
           </p>
           <p className="text-sm font-medium text-muted-foreground">

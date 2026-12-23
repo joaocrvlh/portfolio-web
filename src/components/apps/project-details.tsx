@@ -13,19 +13,17 @@ import {
   Globe,
   Smartphone,
   X,
-} from "lucide-react";
-import { projects } from "@/components/apps/works";
+} from "@/components/pixel-icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import type { AppProps } from "@/lib/apps";
+import type { Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
 const roundButton =
-  "flex size-9 shrink-0 items-center justify-center rounded-full border-2 bg-background text-foreground shadow-retro-sm transition-[translate,box-shadow,background-color] hover:bg-accent active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-40";
+  "flex size-9 shrink-0 items-center justify-center border-2 bg-background text-foreground shadow-retro-sm transition-[translate,box-shadow,background-color] hover:bg-accent active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-40";
 
-export function ProjectDetailsApp({ arg, onOpen }: AppProps) {
+export function ProjectDetails({ project }: { project: Project }) {
   const t = useTranslations("Projects");
-  const project = projects.find((p) => p.slug === arg) ?? projects[0];
   const key = `items.${project.id - 1}` as const;
   const title = t(`${key}.title`);
   const highlights = (t.raw(`${key}.highlights`) as string[] | undefined) ?? [];
@@ -122,7 +120,7 @@ export function ProjectDetailsApp({ arg, onOpen }: AppProps) {
             </Badge>
 
             {count > 0 && (
-              <span className="absolute top-2 right-2 rounded-full border-2 bg-background px-2 py-0.5 font-mono text-xs font-bold">
+              <span className="absolute top-2 right-2 border-2 bg-background px-2 py-0.5 font-mono text-xs font-bold">
                 {index + 1}/{count}
               </span>
             )}
@@ -153,7 +151,7 @@ export function ProjectDetailsApp({ arg, onOpen }: AppProps) {
             {count > 0 && (
               <span
                 aria-hidden
-                className="pointer-events-none absolute right-2 bottom-2 flex size-8 items-center justify-center rounded-full border-2 bg-background opacity-0 transition-opacity group-hover/gallery:opacity-100"
+                className="pointer-events-none absolute right-2 bottom-2 flex size-8 items-center justify-center border-2 bg-background opacity-0 transition-opacity group-hover/gallery:opacity-100"
               >
                 <Expand className="size-4" strokeWidth={2.5} />
               </span>
@@ -203,7 +201,7 @@ export function ProjectDetailsApp({ arg, onOpen }: AppProps) {
               <ul className="space-y-1.5">
                 {highlights.map((item) => (
                   <li key={item} className="flex gap-2 text-sm leading-relaxed">
-                    <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full border-2 bg-foreground" />
+                    <span aria-hidden className="mt-1.5 size-2 shrink-0 border-2 bg-foreground" />
                     {item}
                   </li>
                 ))}
@@ -236,15 +234,12 @@ export function ProjectDetailsApp({ arg, onOpen }: AppProps) {
               <Button size="sm" asChild>
                 <a href={project.deployUrl} target="_blank" rel="noopener noreferrer">
                   {deployLabel}
-                  <span className="flex size-5 items-center justify-center rounded-full border-2 bg-background text-foreground">
+                  <span className="flex size-5 items-center justify-center border-2 bg-background text-foreground">
                     <ArrowUpRight className="size-3" strokeWidth={3} />
                   </span>
                 </a>
               </Button>
             )}
-            <Button variant="ghost" size="sm" onClick={() => onOpen("works")}>
-              <ChevronLeft /> {t("details.all")}
-            </Button>
           </div>
         </div>
       </div>
