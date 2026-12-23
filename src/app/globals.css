@@ -159,6 +159,10 @@
 :root {
   --radius: 0;
   --taskbar: calc(4.75rem + env(safe-area-inset-bottom));
+  --term-bg: #0e140b;
+  --term-fg: #a9dc8c;
+  --term-dim: #78a663;
+  --term-glow: rgb(169 220 140 / 0.35);
   --desktop: #a7b593;
   --wordmark: #1f2818;
   --dither: #2b3623;
@@ -189,32 +193,32 @@
 
 .dark {
   color-scheme: dark;
-  --desktop: #000000;
-  --wordmark: #ffffff;
-  --dither: #ffffff;
-  --retro-shadow: #ffffff;
-  --accent-text: #d9d9d9;
+  --desktop: #141a10;
+  --wordmark: #c9d3b5;
+  --dither: #36432c;
+  --retro-shadow: #4c5a40;
+  --accent-text: #a7b593;
 
-  --background: #000000;
-  --foreground: #ffffff;
-  --card: #000000;
-  --card-foreground: #ffffff;
-  --popover: #000000;
-  --popover-foreground: #ffffff;
-  --primary: #ffffff;
-  --primary-foreground: #000000;
-  --secondary: #1c1c1c;
-  --secondary-foreground: #ffffff;
-  --muted: #111111;
-  --muted-foreground: #b3b3b3;
-  --accent: #2e2e2e;
-  --accent-foreground: #ffffff;
-  --destructive: #ff8a7a;
-  --border: #ffffff;
-  --input: #ffffff;
-  --ring: #ffffff;
-  --cursor-arrow: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='34' viewBox='0 0 26 34' shape-rendering='crispEdges'><polygon points='4,4 4,27 10,21.5 14,31 17.5,29.5 13.5,20 21,20' fill='%23ffffff'/><polygon points='2,2 2,25 8,19.5 12,29 15.5,27.5 11.5,18 19,18' fill='%23000000' stroke='%23ffffff' stroke-width='2'/></svg>") 2 2, auto;
-  --cursor-pointer: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='34' viewBox='0 0 26 34' shape-rendering='crispEdges'><polygon points='4,4 4,27 10,21.5 14,31 17.5,29.5 13.5,20 21,20' fill='%23ffffff'/><polygon points='2,2 2,25 8,19.5 12,29 15.5,27.5 11.5,18 19,18' fill='%23ffffff' stroke='%23000000' stroke-width='2'/></svg>") 2 2, auto;
+  --background: #1b2315;
+  --foreground: #c9d3b5;
+  --card: #1b2315;
+  --card-foreground: #c9d3b5;
+  --popover: #1b2315;
+  --popover-foreground: #c9d3b5;
+  --primary: #c9d3b5;
+  --primary-foreground: #1b2315;
+  --secondary: #232d1c;
+  --secondary-foreground: #c9d3b5;
+  --muted: #1f2819;
+  --muted-foreground: #8f9c7c;
+  --accent: #2d3925;
+  --accent-foreground: #c9d3b5;
+  --destructive: #e0957a;
+  --border: #8f9c7c;
+  --input: #8f9c7c;
+  --ring: #c9d3b5;
+  --cursor-arrow: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='34' viewBox='0 0 26 34' shape-rendering='crispEdges'><polygon points='4,4 4,27 10,21.5 14,31 17.5,29.5 13.5,20 21,20' fill='%23c9d3b5'/><polygon points='2,2 2,25 8,19.5 12,29 15.5,27.5 11.5,18 19,18' fill='%231b2315' stroke='%23c9d3b5' stroke-width='2'/></svg>") 2 2, auto;
+  --cursor-pointer: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='34' viewBox='0 0 26 34' shape-rendering='crispEdges'><polygon points='4,4 4,27 10,21.5 14,31 17.5,29.5 13.5,20 21,20' fill='%23c9d3b5'/><polygon points='2,2 2,25 8,19.5 12,29 15.5,27.5 11.5,18 19,18' fill='%23c9d3b5' stroke='%231b2315' stroke-width='2'/></svg>") 2 2, auto;
 }
 
 @layer base {
@@ -313,6 +317,22 @@
       content-box,
     var(--background);
   padding-block: 9px;
+}
+
+/* Phosphor-green terminal screen with a soft glow and faint scanlines. */
+.crt-screen {
+  background-color: var(--term-bg);
+  background-image: repeating-linear-gradient(
+    transparent 0 2px,
+    rgb(0 0 0 / 0.22) 2px 3px
+  );
+  color: var(--term-fg);
+  text-shadow: 0 0 4px var(--term-glow);
+}
+.crt-screen ::selection {
+  background: var(--term-fg);
+  color: var(--term-bg);
+  text-shadow: none;
 }
 
 .pixelated {
